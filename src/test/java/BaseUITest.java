@@ -5,11 +5,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.*;
+import static data.ApiEndpoints.BASE_URL;
 
-import java.io.File;
 
 public class BaseUITest {
-    public static final String URL ="https://stellarburgers.education-services.ru" ;
     WebDriver driver;
     MainPage mainPage;
     AuthorizationForm authorizationForm;
@@ -30,7 +29,7 @@ public class BaseUITest {
            }
 
     public void openMainPage(){
-        driver.get(URL);
+        driver.get(BASE_URL);
     }
     public void startBrowserChrome(){
 

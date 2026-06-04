@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -20,10 +21,12 @@ public class MainPage {
        this.driver = driver;
    }
 
+    @Step("Нажать кнопку Войти в аккаунт на главной странице")
     public void clickLogIntoAccountButton() {
         driver.findElement(By.xpath(LogIntoAccountButtonMainPage)).click();
     }
 
+    @Step("Нажать кнопку Личный кабинет на главной странице")
     public void clickPersonalAccountButton() {
         driver.findElement(By.xpath(personalAccountButtonMainPage)).click();
     }
@@ -33,10 +36,12 @@ public class MainPage {
         return activeBunSection.isDisplayed();
     }
 
+    @Step("Выбрать кликом раздел Начинки на главной странице")
     public void clickInactiveFillingsSection() {
         driver.findElement(By.cssSelector(inactiveFillingSectionMainPage)).click();
     }
 
+    @Step("Выбрать кликом раздел Булки на главной странице")
     public void clickInactiveBunsSection() {
         driver.findElement(By.cssSelector(inactiveBunSectionMainPage)).click();
     }

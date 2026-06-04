@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -17,25 +18,32 @@ public class RegistrationForm {
         this.driver = driver;
     }
 
+    @Step("Нажать кнопку Войти в форме регистрации")
     public void clickEnterButton() {
         driver.findElement(By.xpath(enterButtonRegistrationForm)).click();
     }
 
+    @Step("Заполнить поле Имя в форме регистрации валидными данными")
     public void fillNameField(String name) {
         driver.findElement(By.xpath(nameFieldRegistrationFor)).sendKeys(name);
     }
+
+    @Step("Заполнить поле Email в форме регистрации валидными данными")
     public void fillEmailField(String email) {
         driver.findElement(By.xpath(emailFieldRegistrationForm)).sendKeys(email);
     }
 
+    @Step("Заполнить поле Пароль в форме регистрации валидными данными")
     public void fillPasswordField(String password) {
         driver.findElement(By.xpath(passwordFieldRegistrationForm)).sendKeys(password);
     }
 
+    @Step("Нажать кнопку Зарегистрироваться в форме регистрации")
     public void clickRegisterButton() {
         driver.findElement(By.xpath(registerButtonRegistrationForm)).click();
     }
 
+    @Step("Ввести в поле Пароль в форме регистрации невалидное (меньше 6 символов) значение")
     public void invalidPasswordEnter() {
         driver.findElement(By.xpath(passwordFieldRegistrationForm)).sendKeys("K123");
     }

@@ -26,13 +26,13 @@ public class FillFormsSteps {
       registrationForm.fillNameField(name);
       registrationForm.fillEmailField(email);
       registrationForm.fillPasswordField(password);
-      registrationForm.clickEnterButton();
+      registrationForm.clickRegisterButton();
     }
 
     public void unsuccsessfulFillingRegistrationForm(String name, String email){
         registrationForm.fillNameField(name);
         registrationForm.fillEmailField(email);
         registrationForm.invalidPasswordEnter();
-        registrationForm.clickEnterButton();
+        registrationForm.clickRegisterButton();
     }
 }

@@ -1,44 +1,30 @@
+import api.UserApi;
 import com.github.javafaker.Faker;
+import data.RegisterUserData;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import steps.FillFormsSteps;
-import static data.ApiEndpoints.DELETE_USER;
-import static data.ApiEndpoints.REGISTER_USER;
-import static io.restassured.RestAssured.given;
-import static org.apache.hc.core5.http.HttpStatus.*;
 import static org.junit.Assert.assertTrue;
 
 
 public class EnterFunctionTest extends BaseUITest {
 
+    private final UserApi userApi = new UserApi();
     private String accessToken;
     public String email;
     private String password;
 
     @Before
-         public void createUser() {
+    public void createUser() {
         Faker faker = new Faker();
-        String email = faker.internet().emailAddress();
-        this.email = email;
+        this.email = faker.internet().emailAddress();
         String name = faker.name().fullName();
-        String password = faker.name().firstName() + "123";
-        this.password = password;
-        RestAssured.baseURI = URL;
-        String json = String.format("{\"email\": \"%s\", \"password\": \"%s\", \"name\": \"%s\"}", email, password, name);
-        Response registrationResponse = given()
-                .header("Content-type", "application/json")
-                .body(json)
-                .when()
-                .post(REGISTER_USER)
-                .then().statusCode(SC_OK)
-                .extract().response();
-        String accessTokenWithPrefix = registrationResponse.jsonPath().getString("accessToken");
-        this.accessToken = accessTokenWithPrefix.replaceFirst("^Bearer\\s+", "");
+        this.password = faker.name().firstName() + "123";
+        RegisterUserData request = new RegisterUserData(email, password,name);
+        this.accessToken = userApi.registerUser(request);
             }
 
     @Test
@@ -108,14 +94,7 @@ public class EnterFunctionTest extends BaseUITest {
     @After
     public void cleanUp () {
         if (accessToken != null && !accessToken.isEmpty()) {
-            given()
-                    .header("Authorization", "Bearer " + accessToken)
-                    .header("Content-Type", "application/json")
-                    .when()
-                    .delete(DELETE_USER)
-                    .then()
-                    .statusCode(SC_ACCEPTED)
-                    .extract().response();
+            userApi.deleteUser(accessToken);
         } else {
             System.out.println("Токен не найден");
         }
