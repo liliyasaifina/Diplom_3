@@ -11,7 +11,6 @@ import static org.junit.Assert.assertTrue;
 
 public class UserCreationTest extends BaseUITest {
 
-    private String accessToken;
     public String email;
     private String password;
     private String name;
@@ -53,7 +52,7 @@ public class UserCreationTest extends BaseUITest {
         LoginUserData loginData = new LoginUserData(this.email, this.password);
         String token = userApi.loginUser(loginData);
 
-        if (accessToken != null && !accessToken.isEmpty()) {
+        if (token != null && !token.isEmpty()) {
             userApi.deleteUser(token);
         } else {
             System.out.println("Токен не найден");

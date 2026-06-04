@@ -51,6 +51,7 @@ public class MainPage {
         return activeSaucesSection.isDisplayed();
     }
 
+    @Step("Выбрать кликом раздел Соусы на главной странице")
     public void clickInactiveSaucesSection() {
         driver.findElement(By.cssSelector(inactiveSaucesSectionMainPage)).click();
     }
