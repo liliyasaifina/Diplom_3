@@ -1,16 +1,12 @@
+import api.UserApi;
 import com.github.javafaker.Faker;
+import data.LoginUserData;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import steps.FillFormsSteps;
-import static data.ApiEndpoints.DELETE_USER;
-import static data.ApiEndpoints.LOGIN_USER;
-import static io.restassured.RestAssured.given;
-import static org.apache.hc.core5.http.HttpStatus.*;
 import static org.junit.Assert.assertTrue;
 
 public class UserCreationTest extends BaseUITest {
@@ -53,26 +49,12 @@ public class UserCreationTest extends BaseUITest {
 
     @After
     public void cleanUp(){
-        RestAssured.baseURI = "https://stellarburgers.education-services.ru";
-        String json = String.format("{\"email\": \"%s\", \"password\": \"%s\"}", this.email, this.password);
-        Response authorizationResponse = given()
-                .header("Content-type", "application/json")
-                .and()
-                .body(json)
-                .when()
-                .post(LOGIN_USER).then()
-                .extract().response();
-        String accessTokenWithPrefix = authorizationResponse.jsonPath().getString("accessToken");
+        UserApi userApi = new UserApi();
+        LoginUserData loginData = new LoginUserData(this.email, this.password);
+        String token = userApi.loginUser(loginData);
+
         if (accessToken != null && !accessToken.isEmpty()) {
-            this.accessToken = accessTokenWithPrefix.replaceFirst("^Bearer\\s+", "");
-            given()
-                    .header("Authorization", "Bearer " + accessToken)
-                    .header("Content-Type", "application/json")
-                    .when()
-                    .delete(DELETE_USER)
-                    .then()
-                    .statusCode(SC_ACCEPTED)
-                    .extract().response();
+            userApi.deleteUser(token);
         } else {
             System.out.println("Токен не найден");
         }
