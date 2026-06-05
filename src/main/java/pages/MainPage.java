@@ -31,6 +31,7 @@ public class MainPage {
         driver.findElement(By.xpath(personalAccountButtonMainPage)).click();
     }
 
+    @Step("Проверить является ли окно Булки активным")
     public boolean isBunSectionActive(){
         WebElement activeBunSection = driver.findElement(By.cssSelector(activeBunSectionMainPage));
         return activeBunSection.isDisplayed();
@@ -46,6 +47,7 @@ public class MainPage {
         driver.findElement(By.cssSelector(inactiveBunSectionMainPage)).click();
     }
 
+    @Step("Проверить является ли окно Соусы активным")
     public boolean isSaucesSectionActive(){
         WebElement activeSaucesSection = driver.findElement(By.cssSelector(activeSaucesSectionMainPage));
         return activeSaucesSection.isDisplayed();
@@ -56,6 +58,7 @@ public class MainPage {
         driver.findElement(By.cssSelector(inactiveSaucesSectionMainPage)).click();
     }
 
+    @Step("Проверить является ли окно Начинки активным")
     public boolean isFillingsSectionActive(){
         WebElement activeFillingSection = driver.findElement(By.cssSelector(activeFillingsSectionMainPage));
         return activeFillingSection.isDisplayed();

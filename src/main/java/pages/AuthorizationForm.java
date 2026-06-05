@@ -42,6 +42,7 @@ public class AuthorizationForm {
         driver.findElement(By.xpath(recoveryPasswordButtonAuthorizationForm)).click();
     }
 
+    @Step("Проверить отображение формы авторизации")
     public boolean isAuthorizationFormDisplayed(){
         WebElement authorizationForm = driver.findElement(By.xpath(authorizationFormWindow));
         return authorizationForm.isDisplayed();

@@ -48,6 +48,7 @@ public class RegistrationForm {
         driver.findElement(By.xpath(passwordFieldRegistrationForm)).sendKeys("K123");
     }
 
+    @Step("Проверить отображается ли сообщение об ошибке под полем Пароль")
     public boolean isErrorMessageDisplayed(){
         WebElement errorMessage = driver.findElement(By.xpath(errorMessageRegistrationForm));
         return errorMessage.isDisplayed();
